@@ -1,0 +1,359 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --canvas: #06090f;
+    --surface: #0b101a;
+    --surface-elevated: #0f1624;
+    --hairline: rgba(148, 163, 184, 0.12);
+    --hairline-strong: rgba(148, 163, 184, 0.22);
+    --accent: #3b82f6;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: #f1f5f9;
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--canvas);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+}
+
+.terminal-panel {
+  background: linear-gradient(180deg, rgba(13, 19, 31, 0.92) 0%, rgba(10, 15, 25, 0.96) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.terminal-panel-subtle {
+  background: rgba(11, 16, 26, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.09);
+}
+
+.terminal-divider {
+  border-color: rgba(148, 163, 184, 0.11);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06090f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+@keyframes tickUp {
+  0% { background-color: rgba(16, 185, 129, 0.22); }
+  100% { background-color: transparent; }
+}
+
+@keyframes tickDown {
+  0% { background-color: rgba(244, 63, 94, 0.22); }
+  100% { background-color: transparent; }
+}
+
+.animate-tick-up {
+  animation: tickUp 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-tick-down {
+  animation: tickDown 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==================== PHASE 4: DARK NEON-GLASS FINTECH THEME ==================== */
+
+.neon-glass {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.86) 0%, rgba(9, 14, 26, 0.92) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.neon-border-cyan {
+  border-color: rgba(34, 211, 238, 0.35);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.12), 0 8px 28px rgba(6, 182, 212, 0.12);
+}
+
+.neon-border-emerald {
+  border-color: rgba(16, 185, 129, 0.35);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.12), 0 8px 28px rgba(16, 185, 129, 0.1);
+}
+
+@keyframes flamePulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(251, 146, 60, 0.65));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.95));
+    transform: scale(1.08);
+  }
+}
+
+.streak-flame {
+  animation: flamePulse 2.2s ease-in-out infinite;
+}
+
+.xp-ring-progress {
+  transition: stroke-dashoffset 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rarity-bronze {
+  border-color: rgba(217, 119, 6, 0.45);
+  box-shadow: 0 0 18px rgba(217, 119, 6, 0.14);
+}
+
+.rarity-silver {
+  border-color: rgba(148, 163, 184, 0.55);
+  box-shadow: 0 0 20px rgba(148, 163, 184, 0.18);
+}
+
+.rarity-gold {
+  border-color: rgba(250, 204, 21, 0.65);
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.24);
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 20px), 160px, 0) rotate(520deg) scale(0.75);
+  }
+}
+
+.knowledge-confetti-piece {
+  position: fixed;
+  top: 12%;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 90;
+  animation: confettiFall 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes logoShine {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.audits-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  animation: logoShine 1.45s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes splashFade {
+  0% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.audits-splash {
+  animation: splashFade 1.15s ease forwards;
+}
+
+/* ==================== PHASE 5: FREQUENT MICRO-MOVEMENT ==================== */
+
+@keyframes tickerScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.audits-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 38s linear infinite;
+}
+
+.audits-ticker-wrap:hover .audits-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes cardFlipIn {
+  0% {
+    opacity: 0;
+    transform: perspective(700px) rotateX(8deg) translateY(10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(700px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+.animate-card-in {
+  animation: cardFlipIn 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes shimmerBar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+.audits-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.audits-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.24), transparent);
+  animation: shimmerBar 1.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes toastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pinPulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.16); opacity: 1; }
+}
+
+.timeline-pin-active {
+  animation: pinPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tick-up,
+  .animate-tick-down,
+  .animate-slide-up,
+  .streak-flame,
+  .knowledge-confetti-piece,
+  .audits-shine::after,
+  .audits-splash,
+  .audits-ticker-track,
+  .animate-card-in,
+  .audits-shimmer::after,
+  .animate-toast-in,
+  .timeline-pin-active {
+    animation: none;
+  }
+  .xp-ring-progress {
+    transition: none;
+  }
+}
+
+/* Clean custom range sliders for calculators */
+input[type="range"].fin-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #1e293b;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].fin-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 2px solid #090d16;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+input[type="range"].fin-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].fin-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 2px solid #090d16;
+  cursor: pointer;
+}
